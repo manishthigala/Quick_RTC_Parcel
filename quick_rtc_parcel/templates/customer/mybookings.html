@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings | Quick RTC Parcel</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{background:linear-gradient(135deg,#ffffff,#ffe6e6);min-height:100vh;}
+
+    .header{
+      background:#b30000;color:white;padding:16px 20px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .header h2{font-size:18px;}
+    .btnTop{
+      background:white;color:#b30000;padding:8px 14px;border-radius:8px;
+      text-decoration:none;font-weight:bold;font-size:14px;
+    }
+
+    .container{width:92%;max-width:1100px;margin:24px auto;}
+
+    .topInfo{
+      background:white;border-radius:14px;padding:14px 16px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      margin-bottom:12px;flex-wrap:wrap;
+    }
+    .topInfo .user{font-weight:bold;color:#333;}
+    .pill{
+      display:inline-block;padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:bold;
+      background:#ffe6e6;color:#b30000;
+      border:1px solid #ffd0d0;
+    }
+
+    /* Filter bar */
+    .filters{
+      background:white;border-radius:14px;padding:10px 12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      display:flex;gap:10px;flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .fbtn{
+      text-decoration:none;
+      font-weight:bold;
+      font-size:13px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid #ffd0d0;
+      color:#b30000;
+      background:#fff5f5;
+      transition:.2s;
+    }
+    .fbtn:hover{background:#ffecec;}
+    .fbtn.active{
+      background:#b30000;
+      color:white;
+      border-color:#b30000;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:14px;
+    }
+
+    .card{
+      background:white;padding:16px;border-radius:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      border:1px solid #f2f2f2;
+    }
+
+    .cardHead{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+      margin-bottom:10px;
+    }
+    .bookingId{font-weight:bold;color:#222;}
+    .created{font-size:12px;color:#666;margin-top:4px;}
+
+    .badge{
+      padding:6px 10px;border-radius:999px;font-size:12px;font-weight:bold;
+      border:1px solid transparent;white-space:nowrap;
+    }
+    .pending{background:#fff2cc;color:#8a5b00;border-color:#ffe7a3;}
+    .accepted{background:#e8f5ff;color:#0b5ea8;border-color:#cfe9ff;}
+    .rejected{background:#ffe9e9;color:#a61b1b;border-color:#ffd0d0;}
+    .picked{background:#fff6e5;color:#9a5b00;border-color:#ffe6b8;}
+    .received{background:#efe9ff;color:#4b2aa8;border-color:#ddcfff;}
+    .delivered{background:#e9f9ef;color:#1f7a3a;border-color:#c9efd7;}
+
+    .row{display:flex;justify-content:space-between;gap:10px;margin:8px 0;}
+    .label{color:#666;font-size:13px;}
+    .value{font-weight:bold;color:#222;font-size:13px;text-align:right;}
+
+    .divider{height:1px;background:#eee;margin:12px 0;}
+
+    .btn{
+      display:inline-block;width:100%;
+      text-align:center;
+      padding:10px 14px;border-radius:10px;
+      text-decoration:none;font-weight:bold;
+      transition:0.2s;font-size:14px;
+    }
+    .btnPrimary{background:#b30000;color:white;}
+    .btnPrimary:hover{opacity:0.9;}
+
+    .btnOutline{
+      background:#ffffff;color:#b30000;border:1px solid #b30000;
+    }
+    .btnOutline:hover{background:#ffecec;}
+
+    .btnRow{display:flex;gap:10px;}
+    .btnRow a{flex:1;}
+
+    .empty{
+      background:white;border-radius:16px;padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      text-align:center;color:#444;
+    }
+    .empty p{margin-top:8px;color:#666;font-size:14px;}
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h2>My Bookings</h2>
+    <a class="btnTop" href="{{ url_for('customer_home') }}">Home</a>
+  </div>
+
+  <div class="container">
+
+    <div class="topInfo">
+      <div>
+        <div class="user">Customer: {{ username }}</div>
+        <div style="font-size:12px;color:#666;margin-top:3px;">
+          Showing: <b>{{ selected_filter if selected_filter else "ALL" }}</b>
+        </div>
+      </div>
+      <div class="pill">Total: {{ parcels|length }}</div>
+    </div>
+
+    <!-- Filters (optional) -->
+    <div class="filters">
+      <a class="fbtn {% if not selected_filter or selected_filter=='ALL' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='ALL') }}">All</a>
+
+      <a class="fbtn {% if selected_filter=='PENDING' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='PENDING') }}">Pending</a>
+
+      <a class="fbtn {% if selected_filter=='ACCEPTED' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='ACCEPTED') }}">Accepted</a>
+
+      <a class="fbtn {% if selected_filter=='REJECTED' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='REJECTED') }}">Rejected</a>
+
+      <a class="fbtn {% if selected_filter=='IN_TRANSIT' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='IN_TRANSIT') }}">In-Transit</a>
+
+      <a class="fbtn {% if selected_filter=='DELIVERED' %}active{% endif %}"
+         href="{{ url_for('customer_mybookings', status='DELIVERED') }}">Delivered</a>
+    </div>
+
+    {% if parcels|length == 0 %}
+      <div class="empty">
+        <h3>No Bookings Found</h3>
+        <p>Your bookings will appear here once you create a booking.</p>
+      </div>
+    {% else %}
+
+      <div class="grid">
+        {% for p in parcels %}
+        <div class="card">
+
+          <div class="cardHead">
+            <div>
+              <div class="bookingId">Booking ID: #{{ p.id }}</div>
+              <div class="created">Created: {{ p.created_at }}</div>
+            </div>
+
+            {% if p.status == "PENDING" %}
+              <span class="badge pending">PENDING</span>
+            {% elif p.status == "ACCEPTED" %}
+              <span class="badge accepted">ACCEPTED</span>
+            {% elif p.status == "REJECTED" %}
+              <span class="badge rejected">REJECTED</span>
+            {% elif p.status == "PICKED_UP" %}
+              <span class="badge picked">PICKED UP</span>
+            {% elif p.status == "RECEIVED_AT_COUNTER" %}
+              <span class="badge received">AT COUNTER</span>
+            {% elif p.status == "DELIVERED" %}
+              <span class="badge delivered">DELIVERED</span>
+            {% else %}
+              <span class="badge">{{ p.status }}</span>
+            {% endif %}
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row"><div class="label">From</div><div class="value">{{ p.source }}</div></div>
+          <div class="row"><div class="label">To</div><div class="value">{{ p.destination }}</div></div>
+          <div class="row"><div class="label">Weight</div><div class="value">{{ p.weight }} kg</div></div>
+          <div class="row"><div class="label">Amount</div><div class="value">₹{{ p.amount }}</div></div>
+
+          {% if p.status == "PICKED_UP" and p.handover_otp %}
+            <div class="divider"></div>
+            <div class="row">
+              <div class="label">Handover OTP</div>
+              <div class="value">{{ p.handover_otp }}</div>
+            </div>
+          {% endif %}
+
+          {% if p.status == "REJECTED" and p.reject_reason %}
+            <div class="divider"></div>
+            <div class="row">
+              <div class="label">Reason</div>
+              <div class="value">{{ p.reject_reason }}</div>
+            </div>
+          {% endif %}
+
+          <div class="divider"></div>
+
+          <div class="btnRow">
+            <a class="btn btnPrimary" href="{{ url_for('customer_track_id', pid=p.id) }}">Track</a>
+            <a class="btn btnOutline" href="{{ url_for('customer_invoice', pid=p.id) }}">Invoice</a>
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+
+    {% endif %}
+  </div>
+
+</body>
+</html>

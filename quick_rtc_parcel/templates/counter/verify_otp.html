@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Receiver OTP | Quick RTC Parcel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{background:linear-gradient(135deg,#ffffff,#ffe6e6);min-height:100vh;}
+
+    .header{
+      background:#b30000;color:white;padding:16px 25px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .header h2{font-size:20px;}
+    .back{
+      background:white;color:#b30000;padding:7px 14px;
+      border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;
+    }
+
+    .container{width:92%;max-width:850px;margin:30px auto;}
+
+    .card{
+      background:white;padding:22px;border-radius:14px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    h3{color:#b30000;margin-bottom:6px;}
+    p{font-size:14px;color:#444;margin-bottom:16px;}
+
+    label{
+      display:block;font-weight:bold;color:#7a0000;
+      margin-bottom:6px;font-size:13px;
+    }
+
+    input{
+      width:100%;padding:12px;border:1px solid #ddd;
+      border-radius:10px;font-size:14px;outline:none;
+      margin-bottom:14px;
+    }
+
+    .btn{
+      background:#b30000;color:white;border:none;
+      padding:12px 18px;border-radius:10px;
+      font-size:14px;font-weight:bold;cursor:pointer;
+    }
+    .btn:hover{background:#800000;}
+
+    .msg{
+      margin-top:14px;padding:12px 14px;
+      border-radius:10px;font-size:14px;
+      border:1px solid #eee;
+    }
+    .success{background:#eaffea;border-color:#bff0bf;color:#1f6b1f;}
+    .error{background:#ffeaea;border-color:#ffbfbf;color:#8a1f1f;}
+
+    .details{
+      margin-top:18px;
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .item{
+      background:#fff6f6;border:1px solid #ffd9d9;
+      border-radius:10px;padding:10px;
+    }
+    .item b{
+      display:block;font-size:12px;
+      color:#7a0000;margin-bottom:4px;
+    }
+    .item span{font-size:14px;color:#333;}
+
+    @media(max-width:650px){
+      .details{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h2>Verify Receiver OTP</h2>
+    <a href="/counter/home" class="back">Back</a>
+  </div>
+
+  <div class="container">
+    <div class="card">
+
+      <h3>🔐 Customer Delivery Verification</h3>
+      <p>
+        Enter <b>Booking ID</b> and <b>Receiver OTP</b>.
+        If verified, parcel will be marked as <b>DELIVERED</b>.
+      </p>
+
+      <form method="POST" action="/counter/verify-receiver-otp">
+        <label>Booking ID</label>
+        <input type="number" name="booking_id" placeholder="Enter Booking ID" required>
+
+        <label>Receiver OTP (6-digit)</label>
+        <input type="text" name="receiver_otp" maxlength="6"
+               placeholder="Enter Receiver OTP" required>
+
+        <button class="btn" type="submit">Verify & Deliver</button>
+      </form>
+
+      {% if msg %}
+        <div class="msg {{ msg_type }}">{{ msg }}</div>
+      {% endif %}
+
+      {% if parcel %}
+        <div class="details">
+          <div class="item"><b>Customer Name</b><span>{{ parcel["customer_name"] }}</span></div>
+          <div class="item"><b>Username</b><span>{{ parcel["customer_username"] }}</span></div>
+          <div class="item"><b>From → To</b><span>{{ parcel["source"] }} → {{ parcel["destination"] }}</span></div>
+          <div class="item"><b>Weight</b><span>{{ parcel["weight"] }} kg</span></div>
+          <div class="item"><b>Amount</b><span>₹ {{ parcel["amount"] }}</span></div>
+          <div class="item"><b>Status</b><span>{{ parcel["status"] }}</span></div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+</body>
+</html>
