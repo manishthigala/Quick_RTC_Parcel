@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Parcel | Quick RTC Parcel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family: Arial, sans-serif;}
+html,body{width:100%;overflow-x:hidden;}
+body{background: linear-gradient(135deg,#ffffff,#ffe5e5);}
+
+.header{
+  background:#b30000;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+.container{
+  width:92%;
+  max-width:420px;
+  margin:22px auto;
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  border-top:6px solid #b30000;
+}
+
+.container h2{
+  text-align:center;
+  color:#b30000;
+  margin-bottom:18px;
+}
+
+label{display:block;font-size:14px;margin-bottom:6px;}
+input, select{
+  width:100%;
+  padding:11px;
+  margin-bottom:14px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.note{
+  font-size:12px;
+  color:#666;
+  margin-bottom:10px;
+  line-height:1.4;
+}
+
+.btnRow{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+button{
+  flex:1;
+  min-width: 160px;
+  padding:11px 12px;
+  background:#b30000;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+button:hover{background:#800000;}
+
+.result{
+  margin-top:10px;
+  text-align:center;
+  font-weight:bold;
+  color:#333;
+  min-height:22px;
+}
+
+.back{
+  display:block;
+  text-align:center;
+  margin-top:14px;
+  color:#b30000;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+@media (max-width: 420px){
+  .container{padding:18px;}
+  .btnRow{flex-direction:column;}
+  button{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Quick RTC Parcel – Book Parcel</h2>
+</div>
+
+<div class="container">
+  <h2>Parcel Booking</h2>
+
+  <form method="post" action="/customer/booking">
+
+    <label>Your Username</label>
+    <input type="text" name="customer_username" placeholder="Enter your username" required
+           value="{{ request.form.get('customer_username','') }}">
+
+    <label>Customer Name</label>
+    <input type="text" name="customer_name" placeholder="Enter your full name" required
+           value="{{ request.form.get('customer_name','') }}">
+
+    <label>From Village</label>
+    <select name="source" required>
+      <option value="">Select Village</option>
+
+      <optgroup label="Vemulawada">
+        <option value="Dumpeta (Vemulawada)"
+          {% if request.form.get('source') == 'Dumpeta (Vemulawada)' %}selected{% endif %}>
+          Dumpeta
+        </option>
+        <option value="Rudrangi (Vemulawada)"
+          {% if request.form.get('source') == 'Rudrangi (Vemulawada)' %}selected{% endif %}>
+          Rudrangi
+        </option>
+      </optgroup>
+
+      <optgroup label="Korutla">
+        <option value="Kathalapoor (Korutla)"
+          {% if request.form.get('source') == 'Kathalapoor (Korutla)' %}selected{% endif %}>
+          Kathalapoor
+        </option>
+        <option value="Sirkonda (Korutla)"
+          {% if request.form.get('source') == 'Sirkonda (Korutla)' %}selected{% endif %}>
+          Sirkonda
+        </option>
+      </optgroup>
+
+      <optgroup label="Karimnagar">
+        <option value="Pudur (Karimnagar)"
+          {% if request.form.get('source') == 'Pudur (Karimnagar)' %}selected{% endif %}>
+          Pudur
+        </option>
+        <option value="Rekurthi (Karimnagar)"
+          {% if request.form.get('source') == 'Rekurthi (Karimnagar)' %}selected{% endif %}>
+          Rekurthi
+        </option>
+      </optgroup>
+
+      <optgroup label="Jagtial">
+        <option value="Medipally (Jagtial)"
+          {% if request.form.get('source') == 'Medipally (Jagtial)' %}selected{% endif %}>
+          Medipally
+        </option>
+        <option value="Chelgal (Jagtial)"
+          {% if request.form.get('source') == 'Chelgal (Jagtial)' %}selected{% endif %}>
+          Chelgal
+        </option>
+      </optgroup>
+    </select>
+
+    <label>To Location</label>
+    <select name="destination" required>
+      <option value="Hyderabad (JBS)" selected>Hyderabad (JBS)</option>
+    </select>
+
+    <label>Parcel Weight (kg)</label>
+    <input type="number" name="weight" step="0.1" min="0.1" max="2" placeholder="Max 2 kg" required
+           value="{{ request.form.get('weight','') }}">
+
+    <div class="note">
+      ✔ Only up to 2kg allowed<br>
+      ✔ Open box delivery (transparent packing)
+    </div>
+
+    <div class="btnRow">
+      <button type="submit" name="action" value="calc">Calculate Amount</button>
+      <button type="submit" name="action" value="confirm">Pay & Confirm Booking</button>
+    </div>
+
+    <div class="result">
+      {% if amount %}
+        Estimated Amount: ₹{{ amount }}
+      {% endif %}
+      {% if error %}
+        {{ error }}
+      {% endif %}
+    </div>
+
+  </form>
+
+  <a class="back" href="/customer/home">← Back to Home</a>
+</div>
+
+</body>
+</html>

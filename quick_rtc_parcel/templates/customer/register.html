@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Register | Quick RTC Parcel</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      background: linear-gradient(135deg,#ffffff,#ffd6d6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .box{
+      background:white;
+      width:380px;
+      padding:28px;
+      border-radius:14px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.25);
+      border-top:7px solid #b30000;
+    }
+
+    .title{
+      text-align:center;
+      color:#b30000;
+      margin-bottom:6px;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .sub{
+      text-align:center;
+      color:#666;
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      font-size:13px;
+      margin:10px 0 6px;
+      color:#333;
+      font-weight:bold;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+      font-size:14px;
+    }
+
+    input:focus{
+      border-color:#b30000;
+      box-shadow:0 0 0 3px rgba(179,0,0,0.12);
+    }
+
+    button{
+      width:100%;
+      margin-top:18px;
+      padding:11px;
+      background:#b30000;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:15px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#800000;
+    }
+
+    .note{
+      text-align:center;
+      margin-top:14px;
+      font-size:13px;
+      color:#444;
+    }
+
+    .note a{
+      color:#b30000;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .brand{
+      text-align:center;
+      margin-top:12px;
+      font-size:12px;
+      color:#777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <form class="box" method="post" action="/customer/register">
+    <div class="title">Customer Register</div>
+    <div class="sub">Create your Quick RTC Parcel account</div>
+
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Enter username" required>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Create password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirm_password" placeholder="Re-enter password" required>
+
+    <button type="submit">Create Account</button>
+
+    <div class="note">
+      Already have an account? <a href="/customer/login">Login</a>
+    </div>
+
+    <div class="brand">Quick RTC Parcel • Safe Open-Box Delivery</div>
+  </form>
+
+</body>
+</html>

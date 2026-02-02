@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | Quick RTC Parcel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+html,body{width:100%;overflow-x:hidden;}
+body{background: linear-gradient(135deg,#ffffff,#ffe6e6);}
+
+.header{
+  background:#b30000;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+.container{
+  width:92%;
+  max-width:360px;
+  margin:24px auto;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  border-top:6px solid #b30000;
+}
+
+h2{color:#b30000;margin-bottom:10px;}
+
+.qr{
+  width:220px;
+  max-width: 75vw;
+  margin:16px auto;
+  display:block;
+}
+
+.amount{
+  font-size:18px;
+  font-weight:bold;
+  margin-top:10px;
+  color:#333;
+}
+
+.small{
+  font-size:13px;
+  color:#666;
+  margin-top:8px;
+}
+
+button{
+  margin-top:18px;
+  padding:12px;
+  width:100%;
+  border:none;
+  background:#b30000;
+  color:white;
+  font-size:16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+button:hover{background:#800000;}
+
+a.back{
+  display:block;
+  margin-top:12px;
+  color:#b30000;
+  text-decoration:none;
+  font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Quick RTC Parcel – Payment</h2>
+</div>
+
+<div class="container">
+  <h2>Scan & Pay</h2>
+
+  <!-- QR -->
+  <img
+    src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=quickrtc@upi"
+    class="qr"
+    alt="UPI QR"
+  >
+
+  <div class="amount">Pay ₹{{ amount }}</div>
+  <div class="small">Scan the QR using any UPI app</div>
+
+  <button onclick="location.href='/customer/booking/success/{{ parcel_id }}'">
+    I Have Paid
+  </button>
+
+  <a class="back" href="/customer/booking">← Back</a>
+</div>
+
+</body>
+</html>

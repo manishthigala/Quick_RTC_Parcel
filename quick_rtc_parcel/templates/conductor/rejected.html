@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile-perfect viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#b30000" />
+  <title>Rejected Requests | Quick RTC Parcel</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{background:linear-gradient(135deg,#ffffff,#ffe6e6);min-height:100vh;}
+
+    /* Header - responsive */
+    .header{
+      background:#b30000;color:white;padding:14px 16px;
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;flex-wrap:wrap;
+    }
+    .header h2{font-size:18px;line-height:1.2;}
+
+    .btnTop{
+      background:white;color:#b30000;padding:8px 14px;border-radius:8px;
+      text-decoration:none;font-weight:bold;font-size:14px;
+      display:inline-block;
+    }
+
+    .container{width:92%;max-width:1100px;margin:24px auto;}
+
+    /* Mobile-first grid */
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    @media (min-width: 640px){
+      .grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (min-width: 1024px){
+      .grid{grid-template-columns:repeat(3,1fr);}
+    }
+
+    .card{
+      background:white;padding:16px;border-radius:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      border:1px solid #f2f2f2;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:active{transform:scale(0.99);}
+
+    .cardHead{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+      margin-bottom:10px;
+    }
+    .bookingId{font-weight:bold;color:#222;}
+    .created{font-size:12px;color:#666;margin-top:4px;}
+
+    .badge{
+      padding:6px 10px;border-radius:999px;font-size:12px;font-weight:bold;
+      background:#ffecec;color:#b30000;border:1px solid #ffd0d0;
+      white-space:nowrap;
+    }
+
+    .row{display:flex;justify-content:space-between;gap:10px;margin:8px 0;}
+    .label{color:#666;font-size:13px;}
+    .value{
+      font-weight:bold;color:#222;font-size:13px;text-align:right;
+      overflow-wrap:anywhere;word-break:break-word; /* prevents overflow on long text */
+    }
+
+    .divider{height:1px;background:#eee;margin:12px 0;}
+
+    .empty{
+      background:white;border-radius:16px;padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      text-align:center;color:#444;
+    }
+    .empty p{margin-top:8px;color:#666;font-size:14px;}
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h2>Rejected Requests</h2>
+    <a class="btnTop" href="{{ url_for('conductor_home') }}">Home</a>
+  </div>
+
+  <div class="container">
+    {% if parcels|length == 0 %}
+      <div class="empty">
+        <h3>No Rejected Requests</h3>
+        <p>You haven't rejected any booking.</p>
+      </div>
+    {% else %}
+      <div class="grid">
+        {% for p in parcels %}
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <div class="bookingId">Booking ID: #{{ p.id }}</div>
+              <div class="created">Created: {{ p.created_at }}</div>
+            </div>
+            <span class="badge">REJECTED</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row"><div class="label">Customer</div><div class="value">{{ p.customer_name }}</div></div>
+          <div class="row"><div class="label">From</div><div class="value">{{ p.source }}</div></div>
+          <div class="row"><div class="label">To</div><div class="value">{{ p.destination }}</div></div>
+          <div class="row"><div class="label">Weight</div><div class="value">{{ p.weight }} kg</div></div>
+          <div class="row"><div class="label">Amount</div><div class="value">₹{{ p.amount }}</div></div>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

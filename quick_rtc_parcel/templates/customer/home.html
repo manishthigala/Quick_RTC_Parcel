@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Home | Quick RTC Parcel</title>
+
+  <style>
+    :root{
+      --red:#b30000;
+      --bg1:#ffe6e6;
+      --cardShadow: 0 14px 30px rgba(0,0,0,.08);
+      --softShadow: 0 10px 22px rgba(0,0,0,.07);
+      --radius: 22px;
+      --container: 1100px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    html{scroll-behavior:smooth;}
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(179,0,0,0.08), transparent 45%),
+        radial-gradient(circle at 80% 65%, rgba(179,0,0,0.08), transparent 50%),
+        linear-gradient(135deg,#ffffff,var(--bg1));
+      color:#222;
+
+      /* notch phones safe area */
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Header */
+    .header{
+      background:#fff;
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid rgba(0,0,0,0.06);
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:saturate(1.1) blur(6px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      font-size:16px;
+      color:#111;
+      min-width: 0;
+    }
+    .brand .logo{
+      width:36px;height:36px;border-radius:12px;
+      background:var(--red);color:#fff;
+      display:grid;place-items:center;
+      box-shadow:0 10px 20px rgba(179,0,0,.22);
+      font-size:18px;
+      flex:0 0 auto;
+    }
+    .logout{
+      background:#fff;
+      border:1px solid rgba(179,0,0,.25);
+      color:var(--red);
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:800;
+      font-size:13px;
+      box-shadow:0 8px 18px rgba(0,0,0,.06);
+      white-space:nowrap;
+    }
+
+    /* Container */
+    .container{
+      width: min(92%, var(--container));
+      margin: 16px auto 34px;
+    }
+
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      padding:22px 14px 18px;
+      border-radius: var(--radius);
+      background:rgba(255,255,255,.75);
+      box-shadow: var(--cardShadow);
+      border:1px solid rgba(0,0,0,.05);
+      text-align:center;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 12px;
+      border-radius:999px;
+      background:#ffecec;
+      color:var(--red);
+      font-weight:900;
+      border:1px solid rgba(179,0,0,.15);
+      margin-bottom:14px;
+
+      /* fluid font for pill */
+      font-size: clamp(12px, 2.8vw, 14px);
+    }
+    .pill .dot{
+      width:22px;height:22px;border-radius:7px;
+      background:var(--red);color:#fff;
+      display:grid;place-items:center;
+      font-size:13px;font-weight:900;
+    }
+
+    /* fluid headings/text */
+    .hero h1{
+      font-size: clamp(24px, 4.8vw, 36px);
+      line-height: 1.12;
+      margin-bottom: 10px;
+      color:#111;
+      word-break: break-word;
+    }
+    .hero .red{color:var(--red);}
+    .hero p{
+      max-width: 720px;
+      margin:0 auto;
+      color:#666;
+      font-size: clamp(13px, 2.6vw, 15.5px);
+      line-height:1.6;
+      padding: 0 4px;
+    }
+
+    /* Actions */
+    .actions{
+      margin-top:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      width: 100%;
+      max-width: 380px;
+      padding:14px 16px;
+      border-radius:16px;
+      font-weight:900;
+      font-size: 15.5px;
+      cursor:pointer;
+      border:2px solid var(--red);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      transition: transform .18s, background .18s, box-shadow .18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn.primary{
+      background:var(--red);color:#fff;
+      box-shadow:0 14px 28px rgba(179,0,0,.22);
+    }
+    .btn.primary:hover{transform:translateY(-1px);}
+    .btn.outline{
+      background:#fff;color:var(--red);
+    }
+    .btn.outline:hover{background:#fff4f4;}
+
+    /* Cards section */
+    .sectionTitle{
+      margin:20px 2px 10px;
+      font-size: 15.5px;
+      color:#333;
+      font-weight:900;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      padding:16px;
+      box-shadow: var(--softShadow);
+      border:1px solid rgba(0,0,0,.05);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      text-decoration:none;
+      color:inherit;
+      transition: transform .18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover{transform:translateY(-2px);}
+
+    .iconBox{
+      width:46px;height:46px;border-radius:16px;
+      background:#ffecec;
+      border:1px solid rgba(179,0,0,.12);
+      display:grid;place-items:center;
+      color:var(--red);
+      font-weight:900;
+      font-size:18px;
+      flex:0 0 auto;
+    }
+
+    .card h3{
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .card p{
+      font-size: 13px;
+      color:#666;
+      line-height:1.45;
+    }
+    .badge{
+      display:inline-block;
+      margin-top:10px;
+      font-size:12px;
+      font-weight:900;
+      color:var(--red);
+      background:#fff4f4;
+      border:1px solid rgba(179,0,0,.12);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    /* ---------- Responsive breakpoints ---------- */
+    @media (min-width: 600px){
+      .header{padding:14px 18px;}
+      .hero{padding:26px 18px 22px;}
+      .actions{
+        flex-direction:row;
+        justify-content:center;
+      }
+      .btn{max-width: 290px;}
+      .grid{grid-template-columns: repeat(2, 1fr);}
+    }
+
+    @media (min-width: 1000px){
+      .grid{grid-template-columns: repeat(3, 1fr);}
+      .container{margin:18px auto 42px;}
+    }
+
+    /* Better tap targets on very small screens */
+    @media (max-width: 360px){
+      .logout{padding:7px 10px; font-size:12.5px;}
+      .brand{font-size:15px;}
+      .btn{padding:13px 14px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo">🚚</div>
+      <div>Customer</div>
+    </div>
+    <a class="logout" href="/customer/logout">Logout</a>
+  </div>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="pill"><div class="dot">📦</div> RTC Bus Parcel Delivery System</div>
+
+      <h1>
+        Fast, Secure & Affordable<br/>
+        <span class="red">Parcel Delivery</span><br/>
+        Through RTC Buses
+      </h1>
+
+      <p>
+        A modern logistics solution using RTC bus networks for cost-effective and reliable inter-city parcel transportation.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="/customer/booking">📦 Book Parcel →</a>
+        <a class="btn outline" href="/customer/track">📍 Track Parcel</a>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="sectionTitle">More Options</div>
+
+    <div class="grid">
+      <a class="card" href="/customer/mybookings">
+        <div class="iconBox">🧾</div>
+        <div>
+          <h3>My Bookings</h3>
+          <p>See all parcels: Pending / Accepted / Rejected / Delivered.</p>
+          <span class="badge">Bookings & Status</span>
+        </div>
+      </a>
+
+      <a class="card" href="/customer/guidelines">
+        <div class="iconBox">ℹ️</div>
+        <div>
+          <h3>Guidelines</h3>
+          <p>Weight limits, open-box rules, prohibited items, OTP rules.</p>
+          <span class="badge">Rules</span>
+        </div>
+      </a>
+
+      <a class="card" href="/customer/support">
+        <div class="iconBox">☎️</div>
+        <div>
+          <h3>Support</h3>
+          <p>Contact parcel counter or support for help.</p>
+          <span class="badge">Help</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

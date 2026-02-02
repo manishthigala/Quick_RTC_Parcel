@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quick RTC Parcel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, sans-serif;
+    }
+
+    html, body{
+      width:100%;
+      overflow-x:hidden; /* prevents mobile horizontal scrolling */
+    }
+
+    body{
+      min-height:100vh;
+      background: linear-gradient(135deg,#fff5f5,#ffd6d6);
+      display:block; /* IMPORTANT: remove flex center (mobile fix) */
+    }
+
+    /* Header */
+    .header{
+      width:100%;
+      background:#b30000;
+      color:white;
+      padding:18px 16px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .headerWrap{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start; /* because no topBtns in header */
+      gap:14px;
+      padding: 0 20px; /* nice mobile spacing */
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+
+    .brand h1{
+      font-size:24px;
+      letter-spacing:0.5px;
+    }
+
+    .brand p{
+      margin-top:5px;
+      font-size:13px;
+      opacity:0.95;
+    }
+
+    /* Container */
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:22px auto 30px;
+      padding:0 16px;
+    }
+
+    /* Welcome Card */
+    .welcomeCard{
+      background:white;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+
+    .welcomeCard::before{
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%;
+      height:6px;
+      background:#b30000;
+    }
+
+    .welcomeTitle{
+      color:#b30000;
+      font-size:18px;
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .welcomeText{
+      color:#555;
+      font-size:14px;
+      line-height:1.4;
+    }
+
+    /* Cards */
+    .cards{
+      display:flex;
+      justify-content:space-between;
+      gap:22px;
+      margin-top:18px;
+    }
+
+    .card{
+      flex:1;
+      background:white;
+      padding:26px 20px;
+      text-align:center;
+      border-radius:18px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:#b30000;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 18px 40px rgba(0,0,0,0.25);
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      margin:0 auto 14px;
+      border-radius:50%;
+      background:#ffe6e6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      color:#b30000;
+    }
+
+    .card h2{
+      color:#b30000;
+      font-size:20px;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      font-size:14px;
+      color:#555;
+      margin-bottom:16px;
+      line-height:1.35;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#b30000;
+      color:white;
+      padding:10px 22px;
+      border-radius:30px;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+      transition:background 0.3s ease;
+    }
+
+    .btn:hover{
+      background:#800000;
+    }
+
+    .btnOutline{
+      display:inline-block;
+      background:white;
+      color:#b30000;
+      border:2px solid #b30000;
+      padding:9px 20px;
+      border-radius:30px;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+      transition:all 0.25s ease;
+    }
+
+    .btnOutline:hover{
+      background:#b30000;
+      color:white;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px){
+      .cards{ flex-direction:column; }
+      .headerWrap{ flex-direction:column; align-items:flex-start; }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px){
+      .header{ padding:14px 12px; }
+      .headerWrap{ padding:0 12px; }
+
+      .brand h1{ font-size:20px; }
+      .brand p{ font-size:12px; }
+
+      .container{ padding:0 12px; }
+
+      .welcomeCard{ padding:14px; border-radius:14px; }
+      .welcomeTitle{ font-size:16px; }
+      .welcomeText{ font-size:13px; }
+
+      .card{ padding:18px 14px; border-radius:14px; }
+      .icon{ width:60px; height:60px; font-size:28px; }
+
+      .btn, .btnOutline{
+        width:100%;
+        text-align:center;
+        padding:12px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="headerWrap">
+      <div class="brand">
+        <h1>Quick RTC Parcel</h1>
+        <p>Village ➜ Town ➜ Hyderabad</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Welcome -->
+    <div class="welcomeCard">
+      <div class="welcomeTitle">Choose your portal 👇</div>
+      <div class="welcomeText">
+        Select Customer / Conductor / Parcel Counter to continue. Secure OTP based pickup and delivery flow.
+      </div>
+    </div>
+
+    <!-- Role Cards -->
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">📦</div>
+        <h2>Customer</h2>
+        <p>Book, send and track your parcels easily</p>
+        <a href="/customer/login" class="btn">Login</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚌</div>
+        <h2>RTC Conductor</h2>
+        <p>Accept parcels and manage pickup securely</p>
+        <a href="/conductor/home" class="btn">Open Dashboard</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h2>Parcel Counter</h2>
+        <p>Receive, verify OTP and deliver parcels</p>
+        <a href="/counter/home" class="btnOutline">Open Dashboard</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

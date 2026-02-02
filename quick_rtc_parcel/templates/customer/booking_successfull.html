@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Successful | Quick RTC Parcel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+html,body{width:100%;overflow-x:hidden;}
+body{background: linear-gradient(135deg,#ffffff,#ffe6e6);}
+
+.header{
+  background:#b30000;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+.container{
+  width:92%;
+  max-width:420px;
+  margin:28px auto;
+  background:white;
+  padding:26px 20px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  text-align:center;
+  border-top:6px solid #b30000;
+}
+
+.tick{font-size:60px;color:green;}
+h2{color:#b30000;margin-top:10px;}
+
+.status{
+  margin-top:14px;
+  font-size:15px;
+  color:#333;
+  line-height:1.45;
+}
+.status span{font-weight:bold;color:#000;}
+
+.buttons{
+  margin-top:22px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.buttons a{
+  flex:1;
+  min-width: 160px;
+  text-align:center;
+  padding:11px 14px;
+  background:#b30000;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:700;
+}
+.buttons a:hover{background:#800000;}
+
+.buttons a.outline{
+  background:white;
+  color:#b30000;
+  border:2px solid #b30000;
+}
+.buttons a.outline:hover{
+  background:#b30000;
+  color:white;
+}
+
+@media (max-width: 420px){
+  .buttons{flex-direction:column;}
+  .buttons a{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Quick RTC Parcel</h2>
+</div>
+
+<div class="container">
+  <div class="tick">✔</div>
+  <h2>Booking Successful</h2>
+
+  <div class="status">
+    Parcel ID: <span>{{ parcel_id }}</span>
+  </div>
+
+  <div class="status">
+    Status: <span>Waiting for Pickup</span>
+  </div>
+
+  <div class="status">
+    Pickup Method: <span>RTC Conductor</span>
+  </div>
+
+  <div class="status">
+    Delivery Location: <span>{{ destination }}</span>
+  </div>
+
+  <div class="buttons">
+    <a href="/customer/track/{{ parcel_id }}">Track Parcel</a>
+    <a class="outline" href="/customer/invoice/{{ parcel_id }}">Invoice</a>
+    <a href="/customer/home">Go to Home</a>
+  </div>
+</div>
+
+</body>
+</html>

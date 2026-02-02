@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Track Parcel | Quick RTC Parcel</title>
+
+  <style>
+    :root{
+      --red:#b30000;
+      --bg:#ffe6e6;
+      --text:#222;
+      --muted:#666;
+      --card:#fff;
+      --border: rgba(0,0,0,.08);
+      --shadow: 0 14px 28px rgba(0,0,0,.08);
+      --radius: 18px;
+
+      --okbg:#eaffea; --okbd:#bff0bf; --ok:#1f6b1f;
+      --erbg:#ffeaea; --erbd:#ffbfbf; --er:#8a1f1f;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(179,0,0,0.08), transparent 45%),
+        radial-gradient(circle at 80% 65%, rgba(179,0,0,0.08), transparent 50%),
+        linear-gradient(135deg,#ffffff,var(--bg));
+      color:var(--text);
+
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Sticky header */
+    .header{
+      position:sticky; top:0; z-index:10;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(8px) saturate(1.1);
+      border-bottom:1px solid var(--border);
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .header h2{
+      font-size: clamp(16px, 3.2vw, 20px);
+      color:#111;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .topLinks{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .btnTop{
+      background:#fff;
+      color:var(--red);
+      padding:8px 12px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:900;
+      font-size:13px;
+      border:1px solid rgba(179,0,0,.25);
+      box-shadow:0 8px 18px rgba(0,0,0,.06);
+      white-space:nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition:.15s;
+    }
+    .btnTop:hover{background:#fff4f4; transform: translateY(-1px);}
+
+    .container{
+      width:min(92%, 900px);
+      margin:18px auto 36px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+      border:1px solid var(--border);
+      margin-bottom:14px;
+    }
+
+    h3{
+      color:var(--red);
+      margin-bottom:6px;
+      font-size: 16px;
+    }
+    .sub{
+      color:#444;
+      font-size:13.5px;
+      margin-bottom:14px;
+      line-height:1.45;
+    }
+
+    /* Form */
+    label{
+      display:block;
+      font-weight:900;
+      color:#7a0000;
+      margin-bottom:6px;
+      font-size:12.8px;
+    }
+    .field{
+      margin-bottom:12px;
+    }
+    input{
+      width:100%;
+      padding:12px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      outline:none;
+      font-size:14px;
+      font-weight:700;
+      background:#fff;
+      transition: box-shadow .15s, border-color .15s;
+    }
+    input:focus{
+      border-color:var(--red);
+      box-shadow:0 0 0 3px rgba(179,0,0,0.12);
+    }
+
+    .btn{
+      display:inline-block;
+      text-align:center;
+      padding:11px 14px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:900;
+      transition: transform .15s, opacity .15s, background .15s;
+      font-size:14px;
+      border:none;
+      cursor:pointer;
+      -webkit-tap-highlight-color: transparent;
+      width:100%;
+    }
+    .btnPrimary{background:var(--red);color:white;}
+    .btnPrimary:hover{opacity:0.92; transform: translateY(-1px);}
+    .btnOutline{
+      background:#fff;
+      color:var(--red);
+      border:1px solid var(--red);
+    }
+    .btnOutline:hover{background:#ffecec; transform: translateY(-1px);}
+
+    .msg{
+      padding:12px 14px;
+      border-radius:14px;
+      font-size:14px;
+      border:1px solid #eee;
+      margin-top:12px;
+      font-weight:800;
+      line-height:1.4;
+    }
+    .error{background:var(--erbg); border-color:var(--erbd); color:var(--er);}
+    .success{background:var(--okbg); border-color:var(--okbd); color:var(--ok);}
+
+    /* Details rows */
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin:8px 0;
+      align-items:flex-start;
+    }
+    .label{
+      color:var(--muted);
+      font-size:13px;
+      min-width: 100px;
+    }
+    .value{
+      font-weight:900;
+      color:#222;
+      font-size:13px;
+      text-align:right;
+      max-width: 65%;
+      word-break: break-word;
+    }
+
+    .divider{height:1px;background:#eee;margin:12px 0;}
+
+    /* Status badges */
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      border:1px solid transparent;
+      white-space:nowrap;
+      display:inline-block;
+    }
+    .accepted{background:#e8f5ff;color:#0b5ea8;border-color:#cfe9ff;}
+    .picked{background:#fff6e5;color:#9a5b00;border-color:#ffe6b8;}
+    .received{background:#efe9ff;color:#4b2aa8;border-color:#ddcfff;}
+    .delivered{background:#e9f9ef;color:#1f7a3a;border-color:#c9efd7;}
+
+    /* Buttons row */
+    .btnRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .btnRow .btn{
+      flex:1;
+      min-width: 180px;
+      width:auto;
+    }
+
+    /* Make Track button not too wide on large screens */
+    @media (min-width: 650px){
+      .btn{width: 220px;}
+      form .btnPrimary{width: 220px;}
+      .btnRow .btn{width:auto;}
+    }
+
+    @media (max-width: 360px){
+      .btnTop{padding:7px 10px; font-size:12.5px;}
+      .card{padding:14px;}
+      input{padding:11px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h2>Track Parcel</h2>
+    <div class="topLinks">
+      <a class="btnTop" href="{{ url_for('customer_home') }}">Home</a>
+      <a class="btnTop" href="{{ url_for('customer_mybookings') }}">My Bookings</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- SEARCH CARD -->
+    <div class="card">
+      <h3>🔎 Search Parcel</h3>
+      <div class="sub">Search using <b>Booking ID</b> OR <b>Receiver OTP</b>.</div>
+
+      <form method="POST" action="{{ url_for('customer_track') }}">
+        <div class="field">
+          <label>Booking ID</label>
+          <input type="number" name="booking_id" placeholder="Enter Booking ID">
+        </div>
+
+        <div class="field">
+          <label>Receiver OTP</label>
+          <input type="text" name="receiver_otp" maxlength="6" placeholder="Enter Receiver OTP">
+        </div>
+
+        <button class="btn btnPrimary" type="submit">Track</button>
+      </form>
+
+      {% if error %}
+        <div class="msg error">{{ error }}</div>
+      {% endif %}
+
+      {% if success %}
+        <div class="msg success">{{ success }}</div>
+      {% endif %}
+    </div>
+
+    <!-- DETAILS CARD -->
+    {% if parcel %}
+    <div class="card">
+      <h3>📦 Booking Details</h3>
+
+      <div class="row">
+        <div class="label">Booking ID</div>
+        <div class="value">#{{ parcel.id }}</div>
+      </div>
+
+      <div class="row">
+        <div class="label">Status</div>
+        <div class="value">
+          {% if parcel.status == "ACCEPTED" %}
+            <span class="badge accepted">ACCEPTED</span>
+          {% elif parcel.status == "PICKED_UP" %}
+            <span class="badge picked">PICKED UP</span>
+          {% elif parcel.status == "RECEIVED_AT_COUNTER" %}
+            <span class="badge received">RECEIVED AT COUNTER</span>
+          {% elif parcel.status == "DELIVERED" %}
+            <span class="badge delivered">DELIVERED</span>
+          {% else %}
+            <span class="badge">{{ parcel.status }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <div class="label">From → To</div>
+        <div class="value">{{ parcel.source }} → {{ parcel.destination }}</div>
+      </div>
+
+      <div class="row">
+        <div class="label">Weight</div>
+        <div class="value">{{ parcel.weight }} kg</div>
+      </div>
+
+      <div class="row">
+        <div class="label">Amount</div>
+        <div class="value">₹{{ parcel.amount }}</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="btnRow">
+        <a class="btn btnOutline" href="{{ url_for('customer_invoice', pid=parcel.id) }}">View Invoice</a>
+        <a class="btn btnPrimary" href="{{ url_for('customer_track_id', pid=parcel.id) }}">Refresh Status</a>
+      </div>
+
+    </div>
+    {% endif %}
+
+  </div>
+
+</body>
+</html>
